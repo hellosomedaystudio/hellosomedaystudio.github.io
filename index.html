@@ -26,7 +26,7 @@
   .free{max-width:1040px;margin:0 auto;padding:12px 24px 72px}
   .k{font:600 13px/1 Calibri,Arial,sans-serif;letter-spacing:.28em;color:#c48c86;text-transform:uppercase;text-align:center}
   h2{font:normal 30px/1.25 Georgia,serif;color:#4e5f48;text-align:center;margin:10px 0 28px}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:860px;margin:0 auto}
   @media (max-width:880px){.cards{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
   a.card{display:flex;flex-direction:column;background:#fff;border:1px solid #e7e0d6;border-radius:18px;overflow:hidden;
          text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(60,50,40,.05);transition:transform .15s,box-shadow .15s}
@@ -57,6 +57,11 @@
   .a3{background:#1d2a44}
   .sw{display:grid;grid-template-columns:repeat(5,34px);gap:8px}
   .sw i{display:block;width:34px;height:48px;border-radius:8px;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+  .a4{background:#f1e9dc}
+  .tagcard{position:relative;background:#fff;border-radius:10px;width:170px;padding:14px 14px 12px;box-shadow:0 6px 16px rgba(60,50,40,.1);transform:rotate(2deg)}
+  .tagcard b{display:block;font:normal 14px Georgia,serif;color:#4e5f48;margin-bottom:8px}
+  .tagcard .ln{display:flex;justify-content:space-between;font-size:12px;color:#8a8a8a;margin:6px 0;border-bottom:1px dashed #e7e0d6;padding-bottom:4px}
+  .tagcard .hearts{color:#c48c86;font-size:15px;letter-spacing:3px;margin-top:8px}
   .shop{background:#6f8466;color:#fbf8f3;text-align:center;padding:52px 24px}
   .shop h2{color:#fff;margin-bottom:10px}
   .shop p{max-width:600px;margin:0 auto 22px;font-size:18px;line-height:1.6;color:#e6ece3}
@@ -70,7 +75,7 @@
   <img src="brand/wordmark.png" alt="Hello Someday Studio" width="300" height="120" style="display:block;margin:0 auto">
   <h1>Wedding planning, made simple</h1>
   <p>Spreadsheets for Google Sheets and Excel: a budget and payment tracker, a guest list and RSVP tracker,
-     a month-by-month planning checklist and a vendor tracker.</p>
+     a month-by-month planning checklist, a vendor tracker and a wedding dress shopping tracker.</p>
   <a class="btn" href="https://payhip.com/hellosomedaystudio?utm_source=site&amp;utm_medium=home&amp;utm_campaign=hero">Visit the shop</a>
 </section>
 
@@ -121,6 +126,21 @@
         <h3>What to wear to a winter wedding</h3>
         <p>Every dress code explained for cold weather, plus winter colors, coats, shoes and a packing checklist.</p>
         <span class="go">Read the guide</span>
+      </div>
+    </a>
+    <a class="card" href="https://payhip.com/b/dImKu?utm_source=site&amp;utm_medium=home&amp;utm_campaign=dress-kit">
+      <div class="art a4" aria-hidden="true">
+        <div class="tagcard"><b>Dress notes</b>
+          <div class="ln"><span>Shop</span><span>Style</span></div>
+          <div class="ln"><span>Price</span><span>Order by</span></div>
+          <div class="hearts">&#9829;&#9829;&#9829;&#9825;&#9825;</div>
+        </div>
+      </div>
+      <div class="body">
+        <span class="tag">Free printable</span>
+        <h3>Wedding dress shopping checklist</h3>
+        <p>What to wear, what to bring and 11 questions to ask at your bridal appointments, plus your dress timeline.</p>
+        <span class="go">Get the checklist</span>
       </div>
     </a>
   </div>
