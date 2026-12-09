@@ -4,32 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hello Someday Studio: Wedding Planning Templates</title>
-<meta name="description" content="Wedding planning spreadsheets for Google Sheets and Excel: budget, guest list and RSVPs, planning checklist and vendor tracker.">
+<meta name="description" content="Wedding planning spreadsheets for Google Sheets and Excel: budget, guest list and RSVPs, planning checklist and vendor tracker. Plus free tools: a wedding budget calculator, a planning checklist and a winter wedding guest guide.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/brand/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/brand/icon-180.png">
 <meta name="p:domain_verify" content="f8993aed194dd584cc1bb415076636f6"/>
 <style>
-  body{margin:0;background:#fbf8f3;color:#3c3c3c;font-family:Georgia,serif;text-align:center}
-  main{max-width:640px;margin:0 auto;padding:72px 24px}
-  .k{font:600 14px/1 Calibri,Arial,sans-serif;letter-spacing:.3em;color:#6f8466}
-  h1{color:#4e5f48;font-weight:normal;font-size:40px;margin:18px 0}
-  p{font:18px/1.6 Calibri,Arial,sans-serif;color:#6e6e6e}
-  a.b{display:inline-block;margin-top:18px;padding:14px 28px;border-radius:999px;background:#6f8466;color:#fff;
-      font:600 18px Calibri,Arial,sans-serif;text-decoration:none}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fbf8f3;color:#3c3c3c;font-family:Calibri,Arial,sans-serif}
+  .hero{text-align:center;padding:64px 24px 40px;max-width:680px;margin:0 auto}
+  h1{font:normal 42px/1.2 Georgia,serif;color:#4e5f48;margin:18px 0 12px}
+  .hero p{font-size:19px;line-height:1.6;color:#6e6e6e;margin:0 0 22px}
+  .btn{display:inline-block;padding:14px 30px;border-radius:999px;background:#6f8466;color:#fff;font:600 18px Calibri,Arial,sans-serif;
+       text-decoration:none;transition:background .15s}
+  .btn:hover{background:#4e5f48}
+  .free{max-width:1040px;margin:0 auto;padding:12px 24px 72px}
+  .k{font:600 13px/1 Calibri,Arial,sans-serif;letter-spacing:.28em;color:#c48c86;text-transform:uppercase;text-align:center}
+  h2{font:normal 30px/1.25 Georgia,serif;color:#4e5f48;text-align:center;margin:10px 0 28px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:880px){.cards{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
+  a.card{display:flex;flex-direction:column;background:#fff;border:1px solid #e7e0d6;border-radius:18px;overflow:hidden;
+         text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(60,50,40,.05);transition:transform .15s,box-shadow .15s}
+  a.card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(60,50,40,.12)}
+  .art{height:170px;display:flex;align-items:center;justify-content:center;padding:22px}
+  .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .tag{align-self:flex-start;font:700 12px/1 Calibri,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6f8466;
+       background:#ecf1e9;border-radius:999px;padding:6px 10px;margin-bottom:12px}
+  h3{font:normal 23px/1.25 Georgia,serif;color:#4e5f48;margin:0 0 8px}
+  .body p{margin:0 0 18px;font-size:17px;line-height:1.5;color:#6e6e6e;flex:1}
+  .go{font-weight:700;color:#4e5f48}
+  .go:after{content:" \2192";transition:margin .15s}
+  a.card:hover .go:after{margin-left:4px}
+  /* card art: drawn in CSS, no photos */
+  .a1{background:#ecf1e9}
+  .bars{width:100%;max-width:230px;display:flex;flex-direction:column;gap:9px}
+  .bar{display:flex;align-items:center;gap:10px;font-size:13px;color:#4e5f48}
+  .bar span{width:72px;flex:none;text-align:right}
+  .bar i{display:block;height:14px;border-radius:7px;background:#6f8466}
+  .bar:nth-child(even) i{background:#a0b298}
+  .a2{background:#f8ece9}
+  .sheet{background:#fff;border-radius:10px;width:150px;padding:14px 14px 10px;box-shadow:0 6px 16px rgba(60,50,40,.1);transform:rotate(-3deg)}
+  .sheet b{display:block;font:normal 14px Georgia,serif;color:#4e5f48;margin-bottom:8px}
+  .row{display:flex;align-items:center;gap:8px;margin:7px 0}
+  .row:before{content:"";width:12px;height:12px;border:2px solid #6f8466;border-radius:3px;flex:none}
+  .row.done:before{background:#6f8466}
+  .row i{height:6px;border-radius:3px;background:#e7e0d6;flex:1}
+  .a3{background:#1d2a44}
+  .sw{display:grid;grid-template-columns:repeat(5,34px);gap:8px}
+  .sw i{display:block;width:34px;height:48px;border-radius:8px;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+  .shop{background:#6f8466;color:#fbf8f3;text-align:center;padding:52px 24px}
+  .shop h2{color:#fff;margin-bottom:10px}
+  .shop p{max-width:600px;margin:0 auto 22px;font-size:18px;line-height:1.6;color:#e6ece3}
+  .shop .btn{background:#fbf8f3;color:#4e5f48}
+  .shop .btn:hover{background:#fff}
+  footer{text-align:center;font-size:14px;color:#8a8a8a;padding:26px 20px 40px}
 </style>
 </head>
 <body>
-<main>
+<section class="hero">
   <img src="brand/wordmark.png" alt="Hello Someday Studio" width="300" height="120" style="display:block;margin:0 auto">
   <h1>Wedding planning, made simple</h1>
   <p>Spreadsheets for Google Sheets and Excel: a budget and payment tracker, a guest list and RSVP tracker,
      a month-by-month planning checklist and a vendor tracker.</p>
-  <a class="b" href="https://payhip.com/hellosomedaystudio">Visit the shop</a>
-  <p style="margin-top:28px">New: <a href="wedding-budget-calculator/" style="color:#4e5f48">free wedding budget calculator</a>.
-     See how your budget splits across the venue, catering, photos and more.</p>
-  <p>Going to a wedding this winter? <a href="winter-wedding-guest-guide/" style="color:#4e5f48">What to wear to a winter wedding</a>,
-     dress code by dress code.</p>
-</main>
+  <a class="btn" href="https://payhip.com/hellosomedaystudio?utm_source=site&amp;utm_medium=home&amp;utm_campaign=hero">Visit the shop</a>
+</section>
+
+<section class="free">
+  <div class="k">Free for everyone</div>
+  <h2>Free wedding tools and guides</h2>
+  <div class="cards">
+    <a class="card" href="wedding-budget-calculator/">
+      <div class="art a1" aria-hidden="true">
+        <div class="bars">
+          <div class="bar"><span>Venue</span><i style="width:100%"></i></div>
+          <div class="bar"><span>Catering</span><i style="width:88%"></i></div>
+          <div class="bar"><span>Photos</span><i style="width:48%"></i></div>
+          <div class="bar"><span>Attire</span><i style="width:32%"></i></div>
+          <div class="bar"><span>Flowers</span><i style="width:32%"></i></div>
+        </div>
+      </div>
+      <div class="body">
+        <span class="tag">Free tool</span>
+        <h3>Wedding budget calculator</h3>
+        <p>Type your budget and guest count and see what the venue, food, photos and everything else should get.</p>
+        <span class="go">Try the calculator</span>
+      </div>
+    </a>
+    <a class="card" href="https://payhip.com/b/NhgnI?utm_source=site&amp;utm_medium=home&amp;utm_campaign=freebie">
+      <div class="art a2" aria-hidden="true">
+        <div class="sheet"><b>Planning checklist</b>
+          <div class="row done"><i></i></div><div class="row done"><i style="flex:.7"></i></div>
+          <div class="row"><i></i></div><div class="row"><i style="flex:.8"></i></div><div class="row"><i style="flex:.6"></i></div>
+        </div>
+      </div>
+      <div class="body">
+        <span class="tag">Free printable</span>
+        <h3>Wedding planning checklist</h3>
+        <p>A 2-page printable with 61 tasks, month by month, from 12+ months out to after the wedding.</p>
+        <span class="go">Get the checklist</span>
+      </div>
+    </a>
+    <a class="card" href="winter-wedding-guest-guide/">
+      <div class="art a3" aria-hidden="true">
+        <div class="sw">
+          <i style="background:#1f5e4b"></i><i style="background:#22406e"></i><i style="background:#6e1f2e"></i>
+          <i style="background:#5a2e52"></i><i style="background:#c9a96a"></i>
+        </div>
+      </div>
+      <div class="body">
+        <span class="tag">Guest guide</span>
+        <h3>What to wear to a winter wedding</h3>
+        <p>Every dress code explained for cold weather, plus winter colors, coats, shoes and a packing checklist.</p>
+        <span class="go">Read the guide</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="shop">
+  <h2>Ready to plan it all in one place?</h2>
+  <p>Our wedding planning spreadsheets do the math for you: budget totals and payment due dates, RSVP and meal counts,
+     a dated checklist and every vendor in one sheet.</p>
+  <a class="btn" href="https://payhip.com/hellosomedaystudio?utm_source=site&amp;utm_medium=home&amp;utm_campaign=shop-band">Browse the planners</a>
+</section>
+
+<footer>© 2026 Hello Someday Studio</footer>
 </body>
 </html>
