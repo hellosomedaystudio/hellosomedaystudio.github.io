@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courthouse Wedding Cost Calculator: Add Up Your Day | Hello Someday Studio</title>
+<meta name="description" content="Free courthouse wedding cost calculator. Add your license, outfits, rings, photos and dinner to see your total and cost per guest. Nothing you type leaves your browser.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/icon-180.png">
+<link rel="canonical" href="https://hellosomedaystudio.github.io/courthouse-wedding-cost/">
+<meta property="og:title" content="Free Courthouse Wedding Cost Calculator">
+<meta property="og:description" content="Free courthouse wedding cost calculator. Add your license, outfits, rings, photos and dinner to see your total and cost per guest. Nothing you type leaves your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hellosomedaystudio.github.io/courthouse-wedding-cost/">
+<style>
+  :root{--sage:#6f8466;--sage-d:#4e5f48;--blush:#f6e3e1;--rose:#c48c86;--cream:#fbf8f3;--line:#e2ddd5;--ink:#3c3c3c;--grey:#6e6e6e;
+        --sans:Calibri,"Segoe UI",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 var(--sans)}
+  a{color:var(--sage-d)}
+  header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+  header{padding-top:28px;text-align:center}
+  .k{font:600 13px/1 var(--sans);letter-spacing:.3em;color:var(--sage);text-decoration:none}
+  h1{font:normal 38px/1.15 var(--serif);color:var(--sage-d);margin:18px 0 10px}
+  .lede{color:var(--grey);margin:0 auto 26px;max-width:560px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:22px}
+  .inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+  .field{position:relative}
+  .field span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--grey)}
+  input[type=number]{width:100%;font:18px var(--sans);padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--blush);color:var(--ink)}
+  .money input{padding-left:26px}
+  input:focus{outline:2px solid var(--sage);outline-offset:1px}
+  .presets{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--grey)}
+  .presets button{font:600 14px var(--sans);border:1px solid var(--sage);background:#fff;color:var(--sage-d);border-radius:999px;padding:6px 14px;cursor:pointer}
+  .presets button:hover,.presets button[aria-pressed=true]{background:var(--sage);color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+  .stat{background:var(--sage);color:#fff;border-radius:12px;padding:14px;text-align:center}
+  .stat b{display:block;font:normal 26px/1.2 var(--serif)}
+  .stat small{font-size:13px;opacity:.9}
+  table{width:100%;border-collapse:collapse}
+  th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey);text-align:left;font-weight:600;padding:0 6px 8px}
+  td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:middle}
+  td.amt,th.amt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  td.pct{width:84px}
+  td.pct input{font-size:16px;padding:6px 8px;width:72px;text-align:right}
+  .bar{height:8px;border-radius:4px;background:var(--rose);opacity:.75;margin-top:5px;max-width:100%}
+  tfoot td{font-weight:700;border-top:2px solid var(--sage)}
+  .check{font-size:14px;margin-top:10px}
+  .ok{color:#2f5d27}.warn{color:#9c2b23}
+  .reset{font:14px var(--sans);background:none;border:none;color:var(--sage-d);text-decoration:underline;cursor:pointer;padding:0}
+  .cta{background:var(--blush);border:none;text-align:center}
+  .cta h2{font:normal 26px/1.25 var(--serif);color:var(--sage-d);margin:0 0 8px}
+  .cta p{margin:0 auto 14px;max-width:520px;color:var(--grey)}
+  a.b{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--sage);color:#fff;font-weight:600;text-decoration:none;margin:4px}
+  a.b.alt{background:#fff;color:var(--sage-d);border:1px solid var(--sage)}
+  h2.s{font:normal 24px/1.3 var(--serif);color:var(--sage-d);margin:6px 0 10px}
+  .notes p{margin:0 0 12px}
+  footer{text-align:center;color:var(--grey);font-size:14px;padding:10px 20px 40px}
+  @media (max-width:560px){
+    h1{font-size:30px}.inputs{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+    .stat:last-child{grid-column:1/-1}.card{padding:16px}td.pct{width:70px}td.pct input{width:60px}
+  }
+  @media print{.presets,.cta,.reset,footer{display:none}body{background:#fff}.card{border:none}}
+  ol.steps{margin:0;padding-left:24px}ol.steps li{margin:0 0 8px}
+  .notes ul{margin:0;padding-left:22px}.notes ul li{margin:0 0 8px}
+  details{border-top:1px solid var(--line);padding:12px 0}
+  details:first-of-type{border-top:none}
+  summary{cursor:pointer;font-weight:600;color:var(--sage-d)}
+  details p{margin:8px 0 0}
+  .sample{display:inline-block;margin:0 0 8px;font-size:14px;font-weight:600;color:var(--sage-d);background:#ecf1e9;border-radius:999px;padding:5px 14px}
+  .line{display:grid;grid-template-columns:1fr 150px;gap:6px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+  .line:first-child{border-top:none}
+  .name{font-weight:600;font-size:16px;margin:0}
+  .name small{display:block;font-weight:400;font-size:14px;color:var(--grey)}
+  .pair{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+  .pair i{font-style:normal;color:var(--grey);padding-bottom:12px}
+  .pair label{font-weight:400;font-size:14px;color:var(--grey);margin-bottom:4px}
+  .sub{grid-column:2;grid-row:1;text-align:right;font-weight:600;color:var(--sage-d)}
+  #sBig{font-size:20px;line-height:31px}
+  .reset{margin-top:10px}
+  .more{text-align:center;margin:0 0 22px}
+  @media (max-width:560px){.line{grid-template-columns:1fr 120px}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What does a courthouse wedding cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on your county and what you add around the ceremony. The license and any ceremony fee are set by your local office, so check its website. Outfits, rings, photos and a meal after usually make up most of the total."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need to pay for witnesses?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Witnesses are usually friends or family, so there is no fee. Some offices require one or two witnesses and some require none, so ask your clerk."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my information saved?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The calculator runs in your browser and nothing you type is sent anywhere."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+  <a href="/" style="display:inline-block"><img src="/brand/horizontal.png" alt="Hello Someday Studio" width="243" height="52" style="display:block"></a>
+  <h1>Courthouse Wedding Cost Calculator</h1>
+  <p class="lede">Add up a courthouse or city hall wedding line by line, from the license to dinner after. Change any number and the total updates as you type.</p>
+</header>
+
+<main>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b id="sTotal"></b><small>total</small></div>
+    <div class="stat"><b id="sPer"></b><small>per guest at the meal</small></div>
+    <div class="stat"><b id="sBig"></b><small>biggest line</small></div>
+  </div>
+
+  <section class="card" aria-label="Your costs">
+    <p class="sample">Sample numbers: replace them with yours</p>
+    <div id="lines">
+      <div class="line"><label class="name" for="license">Marriage license<small>Set by your county or city office</small></label><div class="field money"><span>$</span><input id="license" type="number" min="0" step="any" inputmode="decimal" value="100" data-d="100"></div></div>
+      <div class="line"><label class="name" for="ceremony">Ceremony or courtroom fee<small>Some offices charge one, some don't</small></label><div class="field money"><span>$</span><input id="ceremony" type="number" min="0" step="any" inputmode="decimal" value="50" data-d="50"></div></div>
+      <div class="line"><label class="name" for="officiant">Officiant<small>Leave at 0 if the office provides one</small></label><div class="field money"><span>$</span><input id="officiant" type="number" min="0" step="any" inputmode="decimal" value="0" data-d="0"></div></div>
+      <div class="line"><label class="name" for="copies">Certified copies of the certificate<small>Handy for name changes and paperwork</small></label><div class="field money"><span>$</span><input id="copies" type="number" min="0" step="any" inputmode="decimal" value="30" data-d="30"></div></div>
+      <div class="line"><label class="name" for="outfit1">Outfit 1</label><div class="field money"><span>$</span><input id="outfit1" type="number" min="0" step="any" inputmode="decimal" value="250" data-d="250"></div></div>
+      <div class="line"><label class="name" for="outfit2">Outfit 2</label><div class="field money"><span>$</span><input id="outfit2" type="number" min="0" step="any" inputmode="decimal" value="200" data-d="200"></div></div>
+      <div class="line"><label class="name" for="rings">Rings</label><div class="field money"><span>$</span><input id="rings" type="number" min="0" step="any" inputmode="decimal" value="600" data-d="600"></div></div>
+      <div class="line"><label class="name" for="flowers">Flowers<small>Bouquet, boutonniere</small></label><div class="field money"><span>$</span><input id="flowers" type="number" min="0" step="any" inputmode="decimal" value="90" data-d="90"></div></div>
+      <div class="line" role="group" aria-label="Photographer"><div class="name">Photographer</div>
+        <div class="pair"><div><label for="photoA">Hours</label><div class="field"><input id="photoA" type="number" min="0" step="any" inputmode="decimal" value="1" data-d="1"></div></div><i>×</i><div><label for="photoB">Hourly rate</label><div class="field money"><span>$</span><input id="photoB" type="number" min="0" step="any" inputmode="decimal" value="300" data-d="300"></div></div></div>
+        <div class="sub" id="photoSum"></div></div>
+      <div class="line" role="group" aria-label="Meal after"><div class="name">Meal after</div>
+        <div class="pair"><div><label for="mealA">Guests</label><div class="field"><input id="mealA" type="number" min="0" step="1" inputmode="decimal" value="8" data-d="8"></div></div><i>×</i><div><label for="mealB">Cost per person</label><div class="field money"><span>$</span><input id="mealB" type="number" min="0" step="any" inputmode="decimal" value="60" data-d="60"></div></div></div>
+        <div class="sub" id="mealSum"></div></div>
+      <div class="line"><label class="name" for="travel">Parking and travel</label><div class="field money"><span>$</span><input id="travel" type="number" min="0" step="any" inputmode="decimal" value="40" data-d="40"></div></div>
+      <div class="line"><label class="name" for="other">Everything else<small>Hair, makeup, cake, a small buffer</small></label><div class="field money"><span>$</span><input id="other" type="number" min="0" step="any" inputmode="decimal" value="150" data-d="150"></div></div>
+    </div>
+    <button type="button" class="reset" id="reset">Reset to sample numbers</button>
+  </section>
+
+  <section class="card notes">
+    <h2 class="s">What sets the cost of a courthouse wedding</h2>
+    <p>The ceremony itself is usually the smallest part. The license and any ceremony fee are set by your local office, so look them up
+       on your county or city clerk's website before you budget.</p>
+    <p>Most of the total comes from what you add around it: outfits, rings, an hour of photos and a meal with the people who came.
+       Those are also the lines you control, so they are where a small budget stretches or grows.</p>
+  </section>
+
+  <section class="card notes">
+    <h2 class="s">How to use this calculator</h2>
+    <ol class="steps">
+      <li>Replace the license and ceremony lines with your office's real fees.</li>
+      <li>Fill in what you have already bought, then estimate the rest.</li>
+      <li>Set the guest count and a cost per person for the meal after.</li>
+      <li>Keep a small amount in "Everything else" for things you will forget.</li>
+    </ol>
+  </section>
+
+  <section class="card cta">
+    <h2>Want every task dated from your wedding day?</h2>
+    <p>The Courthouse Wedding Planner counts down in weeks, lists the questions to ask your county clerk, and keeps your small budget, witnesses and guests in one sheet. Google Sheets and Excel.</p>
+    <a class="b" href="https://payhip.com/b/pR0I7?utm_source=site&amp;utm_medium=courthouse-cost&amp;utm_campaign=cta">See the planner</a>
+  </section>
+
+  <section class="card notes">
+    <h2 class="s">Quick answers</h2>
+    <details><summary>What does a courthouse wedding cost?</summary><p>It depends on your county and what you add around the ceremony. The license and any ceremony fee are set by your local office, so check its website. Outfits, rings, photos and a meal after usually make up most of the total.</p></details>
+    <details><summary>Do I need to pay for witnesses?</summary><p>Witnesses are usually friends or family, so there is no fee. Some offices require one or two witnesses and some require none, so ask your clerk.</p></details>
+    <details><summary>Is my information saved?</summary><p>No. The calculator runs in your browser and nothing you type is sent anywhere.</p></details>
+  </section>
+
+  <p class="more">Planning the steps too? Use the free <a href="/courthouse-wedding-checklist/">courthouse wedding checklist</a>.
+     Planning a bigger day? Try the <a href="/wedding-budget-calculator/">wedding budget calculator</a>.</p>
+</main>
+
+<footer>
+  <p>© 2026 Hello Someday Studio · <a href="/">Home</a> ·
+     <a href="https://payhip.com/hellosomedaystudio?utm_source=site&amp;utm_medium=courthouse-cost&amp;utm_campaign=footer">Shop</a></p>
+  <p>Nothing you type here leaves your browser.</p>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const val = id => Math.max(0, parseFloat($(id).value) || 0);
+const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+const LINES = [["license", "Marriage license", false], ["ceremony", "Ceremony or courtroom fee", false], ["officiant", "Officiant", false], ["copies", "Certified copies of the certificate", false], ["outfit1", "Outfit 1", false], ["outfit2", "Outfit 2", false], ["rings", "Rings", false], ["flowers", "Flowers", false], ["photo", "Photographer", true], ["meal", "Meal after", true], ["travel", "Parking and travel", false], ["other", "Everything else", false]]; // [id, label, has two inputs]
+const inputs = document.querySelectorAll("#lines input");
+
+function calc() {
+  let total = 0, big = "-", most = 0;
+  LINES.forEach(([id, label, pair]) => {
+    const n = pair ? val(id + "A") * val(id + "B") : val(id);
+    if (pair) $(id + "Sum").textContent = fmt(n);
+    total += n;
+    if (n > most) { most = n; big = label; }
+  });
+  const guests = val("mealA");
+  $("sTotal").textContent = fmt(total);
+  $("sPer").textContent = guests ? fmt(total / guests) : "-";
+  $("sBig").textContent = big;
+}
+
+inputs.forEach(i => i.addEventListener("input", calc));
+$("reset").addEventListener("click", () => { inputs.forEach(i => { i.value = i.dataset.d; }); calc(); });
+calc();
+</script>
+</body>
+</html>

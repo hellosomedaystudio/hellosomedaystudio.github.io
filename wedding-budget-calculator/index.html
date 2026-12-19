@@ -63,7 +63,54 @@
     .stat:last-child{grid-column:1/-1}.card{padding:16px}td.pct{width:70px}td.pct input{width:60px}
   }
   @media print{.presets,.cta,.reset,footer{display:none}body{background:#fff}.card{border:none}}
+  ol.steps{margin:0;padding-left:24px}ol.steps li{margin:0 0 8px}
+  .notes ul{margin:0;padding-left:22px}.notes ul li{margin:0 0 8px}
+  details{border-top:1px solid var(--line);padding:12px 0}
+  details:first-of-type{border-top:none}
+  summary{cursor:pointer;font-weight:600;color:var(--sage-d)}
+  details p{margin:8px 0 0}
+  .more{text-align:center;margin:0 0 22px}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is the suggested split a rule?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It's a starting point so every category gets a number. Change any line to fit what you care about most."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if my guest count changes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Change it here and the cost per guest updates. Guest count affects what you'll really spend more than almost anything else, so update it whenever your list changes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the buffer be spent?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only on costs you didn't plan for. Whatever is left at the end is money you get to keep."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my information saved?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The calculator runs in your browser and nothing you type leaves it."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header>
@@ -126,6 +173,38 @@
     <p><b>Per guest:</b> divide your total by your guest count to see what each guest really costs. Catering &amp; bar per guest is
        a handy number to compare against caterers' quotes.</p>
   </section>
+  <section class="card notes">
+    <h2 class="s">How to use the wedding budget calculator</h2>
+    <ol class="steps">
+      <li>Enter the total you and anyone helping can spend, including money already paid.</li>
+      <li>Enter your best guess at the guest count. It drives the cost per guest and the catering per guest.</li>
+      <li>Look at the per-guest figure first. If it feels high, the quickest fix is usually fewer guests, not a cheaper dress.</li>
+      <li>Move any category up or down to match what matters to you, then adjust another line until the split is back to 100%.</li>
+      <li>Keep the "Extras &amp; buffer" line. Small costs show up late, and the buffer keeps them from coming out of the big categories.</li>
+    </ol>
+  </section>
+
+  <section class="card notes">
+    <h2 class="s">When to change the suggested split</h2>
+    <ul>
+      <li><b>Small or courthouse wedding:</b> venue and catering shrink a lot, so photos, attire and rings take a larger share.
+          The <a href="/courthouse-wedding-cost/">courthouse wedding cost calculator</a> fits that kind of day better.</li>
+      <li><b>Venue includes food and drink:</b> put both in the venue line and set catering to 0%, so you don't count the same money twice.</li>
+      <li><b>Family is paying for one thing:</b> take that item out of your total, set its category to zero and share its percentage among the rest.</li>
+      <li><b>Destination wedding:</b> add travel for the two of you to "Extras &amp; buffer", and expect a smaller guest count.</li>
+    </ul>
+  </section>
+
+  <section class="card notes">
+    <h2 class="s">Quick answers</h2>
+    <details><summary>Is the suggested split a rule?</summary><p>No. It's a starting point so every category gets a number. Change any line to fit what you care about most.</p></details>
+    <details><summary>What if my guest count changes?</summary><p>Change it here and the cost per guest updates. Guest count affects what you'll really spend more than almost anything else, so update it whenever your list changes.</p></details>
+    <details><summary>Should the buffer be spent?</summary><p>Only on costs you didn't plan for. Whatever is left at the end is money you get to keep.</p></details>
+    <details><summary>Is my information saved?</summary><p>No. The calculator runs in your browser and nothing you type leaves it.</p></details>
+  </section>
+
+  <p class="more">Tracking real costs now? The <a href="https://payhip.com/b/hUJQ4?utm_source=site&amp;utm_medium=calculator&amp;utm_campaign=tracking">Wedding Budget &amp; Payment Tracker</a>
+     keeps estimates, actual costs and payment due dates side by side.</p>
 </main>
 
 <footer>
